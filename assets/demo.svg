@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">Escape Room MCP protocol demo</title>
+  <desc id="description">A model starts The Clockmaker's Study, inspects the clock, and escapes in three tool calls.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111827"/>
+      <stop offset="1" stop-color="#090d14"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="18" flood-color="#000" flood-opacity=".35"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="675" fill="#070a10"/>
+  <circle cx="1080" cy="75" r="240" fill="#8b6f2f" opacity=".11"/>
+  <circle cx="100" cy="620" r="260" fill="#4f46e5" opacity=".08"/>
+
+  <g filter="url(#shadow)">
+    <rect x="55" y="42" width="1090" height="590" rx="18" fill="url(#background)" stroke="#303846"/>
+    <path d="M55 112h1090" stroke="#303846"/>
+  </g>
+
+  <circle cx="88" cy="77" r="7" fill="#ef6a5b"/>
+  <circle cx="112" cy="77" r="7" fill="#e5bd4f"/>
+  <circle cx="136" cy="77" r="7" fill="#61c454"/>
+  <text x="175" y="84" fill="#f4ead2" font-family="Georgia, serif" font-size="22" font-weight="700">The Clockmaker's Study</text>
+  <text x="982" y="82" fill="#9ba5b4" font-family="Arial, sans-serif" font-size="14">MCP / stdio</text>
+
+  <rect x="82" y="142" width="300" height="458" rx="12" fill="#0b1018" stroke="#252d39"/>
+  <text x="108" y="179" fill="#b59a57" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.5">AVAILABLE TOOLS</text>
+  <g font-family="Consolas, monospace" font-size="16">
+    <text x="108" y="220" fill="#f2f4f8">start_game</text>
+    <text x="108" y="258" fill="#a7b0be">look_around</text>
+    <text x="108" y="296" fill="#f2f4f8">inspect</text>
+    <text x="108" y="334" fill="#a7b0be">pick_up</text>
+    <text x="108" y="372" fill="#a7b0be">inventory</text>
+    <text x="108" y="410" fill="#a7b0be">use</text>
+    <text x="108" y="448" fill="#f2f4f8">enter_code</text>
+    <text x="108" y="486" fill="#a7b0be">hint</text>
+    <text x="108" y="524" fill="#a7b0be">status</text>
+    <text x="108" y="562" fill="#a7b0be">restart</text>
+  </g>
+
+  <g font-family="Arial, sans-serif">
+    <rect x="414" y="142" width="692" height="98" rx="12" fill="#171e2a" stroke="#2d3745"/>
+    <text x="440" y="172" fill="#8fa7ff" font-size="13" font-weight="700">TOOL CALL 1</text>
+    <text x="440" y="200" fill="#f4f6fa" font-family="Consolas, monospace" font-size="17">start_game(player_name="Agent")</text>
+    <text x="440" y="225" fill="#aab4c3" font-size="14">You wake up in the study of an old clockmaker...</text>
+
+    <rect x="414" y="260" width="692" height="104" rx="12" fill="#171e2a" stroke="#2d3745"/>
+    <text x="440" y="290" fill="#8fa7ff" font-size="13" font-weight="700">TOOL CALL 2</text>
+    <text x="440" y="318" fill="#f4f6fa" font-family="Consolas, monospace" font-size="17">inspect(target="grandfather clock")</text>
+    <text x="440" y="345" fill="#d5c18b" font-size="14">The clock is still. Its hands point to 3:45...</text>
+
+    <rect x="414" y="384" width="692" height="104" rx="12" fill="#171e2a" stroke="#2d3745"/>
+    <text x="440" y="414" fill="#8fa7ff" font-size="13" font-weight="700">TOOL CALL 3</text>
+    <text x="440" y="442" fill="#f4f6fa" font-family="Consolas, monospace" font-size="17">enter_code(code="[hidden]")</text>
+    <text x="440" y="469" fill="#8fd6a4" font-size="14" font-weight="700">The heavy door swings open. You've escaped!</text>
+
+    <rect x="414" y="508" width="692" height="92" rx="12" fill="#111d18" stroke="#315b44"/>
+    <text x="440" y="540" fill="#8fd6a4" font-size="13" font-weight="700" letter-spacing="1">MASTER ESCAPIST</text>
+    <text x="440" y="574" fill="#f5f7fa" font-family="Consolas, monospace" font-size="18">Score 1055   Calls 3   Hints 0</text>
+  </g>
+</svg>
