@@ -152,6 +152,16 @@ async def test_domain_invalid_code_is_narrative_and_metered() -> None:
     assert game.snapshot(session_id).action_tool_calls == 1
 
 
+@pytest.mark.anyio
+async def test_blank_player_name_uses_the_default() -> None:
+    server = create_server(GameManager(clock=lambda: 0.0, id_factory=lambda: "blank-player-session"))
+    async with create_connected_server_and_client_session(server, raise_exceptions=True) as client:
+        started = await client.call_tool("start_game", {"player_name": ""})
+
+    assert started.isError is False
+    assert "Player: Agent" in _response_text(started)
+
+
 def test_main_runs_stdio(monkeypatch: pytest.MonkeyPatch) -> None:
     from escape_room_mcp import server as server_module
 

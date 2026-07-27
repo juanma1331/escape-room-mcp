@@ -49,7 +49,6 @@ PlayerName = Annotated[
     str,
     Field(
         strict=True,
-        min_length=1,
         max_length=80,
         description="Name to use for the player in this session.",
     ),

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
+
 import pytest
 
 from escape_room_mcp.game import (
@@ -115,8 +117,12 @@ def test_unknown_objects_never_reveal_hidden_items(game: GameManager, session_id
 def test_pick_up_handles_known_and_unknown_things(game: GameManager, session_id: str) -> None:
     assert game.pick_up(session_id, "rug") == "You cannot carry that with you."
     assert game.pick_up(session_id, "teapot").startswith("There's no such thing here.")
+    hidden_key = game.pick_up(session_id, "key")
+    assert hidden_key.startswith("There's no such thing here.")
+    assert "brass key" not in hidden_key
 
     game.inspect(session_id, "bookshelf")
+    assert "still protrudes" in game.inspect(session_id, "bookshelf")
     game.pick_up(session_id, "book")
     assert game.pick_up(session_id, "brass key") == "You're already carrying the brass key."
     assert "already pulled" in game.pick_up(session_id, "The Hours")
@@ -337,6 +343,19 @@ def test_duplicate_generated_ids_are_retried() -> None:
     game.start_game()
     second = game.start_game()
     assert second.startswith("Session ID: different")
+
+
+def test_simultaneous_actions_are_atomic(game: GameManager, session_id: str) -> None:
+    game.inspect(session_id, "bookshelf")
+
+    with ThreadPoolExecutor(max_workers=8) as executor:
+        responses = list(executor.map(lambda _: game.pick_up(session_id, "book"), range(8)))
+
+    assert sum("which you take" in response for response in responses) == 1
+    snapshot = game.snapshot(session_id)
+    assert snapshot.stage == GameStage.KEY_OWNED
+    assert snapshot.inventory == {BRASS_KEY}
+    assert snapshot.action_tool_calls == 9
 
 
 def test_look_around_tracks_visible_changes(game: GameManager, session_id: str) -> None:

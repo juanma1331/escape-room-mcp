@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import os
 import re
-import sys
+import sysconfig
+from pathlib import Path
 
 import pytest
 from mcp import ClientSession, StdioServerParameters
@@ -12,9 +14,12 @@ from mcp.client.stdio import stdio_client
 
 @pytest.mark.anyio
 async def test_packaged_server_over_stdio() -> None:
+    executable_name = "escape-room-mcp.exe" if os.name == "nt" else "escape-room-mcp"
+    executable = Path(sysconfig.get_path("scripts")) / executable_name
+    assert executable.is_file()
     parameters = StdioServerParameters(
-        command=sys.executable,
-        args=["-m", "escape_room_mcp"],
+        command=str(executable),
+        args=[],
     )
 
     async with (
